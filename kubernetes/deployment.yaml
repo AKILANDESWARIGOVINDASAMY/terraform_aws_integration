@@ -15,6 +15,6 @@ spec:
     spec:
       containers:
         - name: tasktracker
-          image: 169834850117.dkr.ecr.ap-southeast-2.amazonaws.com/tasktracker@sha256:54adf5e5069bd070d785a4bf7bb8dda11247a8a9405216af9a731e7a84737fb3
+          image: 169834850117.dkr.ecr.ap-southeast-2.amazonaws.com/tasktracker@sha256:7b6b9c466dd9f29bc7c269df4c8e6c8119ee82493295de7997a32ec1462c29e7
           ports:
             - containerPort: 5000
