@@ -57,7 +57,21 @@ jobs:
 
       - name: Terraform Plan
         run: terraform plan -out=tfplan
+        
       - name: Terraform Apply
+        id: apply
+        continue-on-error: true
         run: terraform apply -auto-approve tfplan
+
+      - name: Destroy Resources if Apply Fails
+        if: steps.apply.outcome == 'failure'
+        run: terraform destroy -auto-approve
+
+      - name: Fail Workflow if Apply Failed
+        if: steps.apply.outcome == 'failure'
+        run: |
+          echo "Terraform apply failed."
+          echo "Cleanup was attempted."
+          exit 1
 
 
