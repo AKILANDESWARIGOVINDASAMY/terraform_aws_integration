@@ -25,6 +25,9 @@ module "eks" {
   vpc_id = module.vpc.vpc_id
 
   subnet_ids = module.vpc.subnet_ids
+  # Endpoint configuration
+  #cluster_endpoint_public_access  = true
+  #cluster_endpoint_private_access = true
 
 
 }

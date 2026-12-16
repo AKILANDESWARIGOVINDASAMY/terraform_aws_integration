@@ -7,20 +7,27 @@ resource "aws_vpc" "myvpc" {
 
 
 resource "aws_subnet" "mysubnet1" {
-  vpc_id     = aws_vpc.myvpc.id
-  cidr_block = "10.0.1.0/24"
+  vpc_id                  = aws_vpc.myvpc.id
+  cidr_block              = "10.0.1.0/24"
+  availability_zone       = "ap-southeast-2a"
+  map_public_ip_on_launch = true # needed public ip assignment for the eks nodegroup
 
   tags = {
-    Name = "devops-project"
+    Name       = "devops-project"
+    Short_name = "public_subnet"
+
   }
 }
 
 resource "aws_subnet" "mysubnet2" {
-  vpc_id     = aws_vpc.myvpc.id
-  cidr_block = "10.0.2.0/24"
+  vpc_id                  = aws_vpc.myvpc.id
+  cidr_block              = "10.0.2.0/24"
+  availability_zone       = "ap-southeast-2b"
+  map_public_ip_on_launch = true
 
   tags = {
-    Name = "devops-project"
+    Name       = "devops-project"
+    Short_name = "private_subnet"
   }
 }
 

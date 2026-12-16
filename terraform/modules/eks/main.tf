@@ -1,8 +1,9 @@
 module "eks" {
   source  = "terraform-aws-modules/eks/aws"
   version = "~> 21.0"
+  region  = "ap-southeast-2"
 
-  name               = "my-cluster"
+  name               = "task-tracker-my-cluster"
   kubernetes_version = "1.33"
 
   addons = {
@@ -30,18 +31,19 @@ module "eks" {
     example = {
       # Starting on 1.30, AL2023 is the default AMI type for EKS managed node groups
       ami_type               = "AL2023_x86_64_STANDARD"
-      instance_types         = ["t3.medium"]
+      instance_types         = ["t3.small"]
       vpc_security_group_ids = [aws_security_group.all_worker_mgmt.id]
 
-      min_size     = 1
-      max_size     = 1
-      desired_size = 1
+      min_size     = 2
+      max_size     = 2
+      desired_size = 2
     }
   }
 
   tags = {
     Environment = "dev"
     Terraform   = "true"
+
   }
 }
 
