@@ -13,8 +13,10 @@ resource "aws_subnet" "mysubnet1" {
   map_public_ip_on_launch = true # needed public ip assignment for the eks nodegroup
 
   tags = {
-    Name       = "devops-project"
-    Short_name = "public_subnet"
+    Name                                            = "public_subnet1"
+    Short_name                                      = "tasktracker"
+    "kubernetes.io/role/elb"                        = "1" # these 2 configuration for ALB controller specific
+    "kubernetes.io/cluster/task-tracker-my-cluster" = "shared"
 
   }
 }
@@ -26,8 +28,22 @@ resource "aws_subnet" "mysubnet2" {
   map_public_ip_on_launch = true
 
   tags = {
-    Name       = "devops-project"
-    Short_name = "private_subnet"
+    Name                                            = "public_subnet2"
+    Short_name                                      = "tasktracker"
+    "kubernetes.io/role/elb"                        = "1"
+    "kubernetes.io/cluster/task-tracker-my-cluster" = "shared"
+  }
+}
+
+resource "aws_subnet" "mysubnet3" {
+  vpc_id                  = aws_vpc.myvpc.id
+  cidr_block              = "10.0.3.0/24"
+  availability_zone       = "ap-southeast-2b"
+  map_public_ip_on_launch = true
+
+  tags = {
+    Name       = "private_subnet"
+    Short_name = "tasktracker"
   }
 }
 

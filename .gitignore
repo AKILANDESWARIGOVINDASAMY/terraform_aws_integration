@@ -10,6 +10,7 @@ env/
 
 # Terraform
 .terraform/
+*.tfvars
 *.tfstate
 *.tfstate.*
 *.tfplan

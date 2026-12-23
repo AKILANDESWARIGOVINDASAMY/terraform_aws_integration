@@ -9,3 +9,7 @@ variable "ecr_repository_name" {
   type        = string
   default     = "tasktracker"
 }
+/*variable "my_public_ip" {
+  description = "Trusted public IP for EKS API access"
+  type        = string
+}*/

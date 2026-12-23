@@ -1,0 +1,4 @@
+grafana.ini:
+  server:
+    root_url: "http://ALB_loadbalancer_URL/"
+    serve_from_sub_path: true

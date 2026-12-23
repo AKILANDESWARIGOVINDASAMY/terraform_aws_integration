@@ -8,6 +8,10 @@ output "subnet_ids" {
   value       = [aws_subnet.mysubnet1.id, aws_subnet.mysubnet2.id]
 }
 
+output "subnet_id_private" {
+  description = "my subnet ids both"
+  value       = [aws_subnet.mysubnet3.id]
+}
 
 output "internet_gateway_id" {
   value = aws_internet_gateway.igw.id

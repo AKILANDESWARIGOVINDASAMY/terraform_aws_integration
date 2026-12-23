@@ -1,0 +1,20 @@
+server:
+  persistentVolume:
+    enabled: true # false if not required else configure EBS CSI driver
+    storageClass: gp2
+    size: 8Gi
+  prefixURL: /prometheus
+  baseURL: http://$ALBDNS_NAME/prometheus
+  service: # optional
+    type: NodePort
+    servicePort: 80
+    nodePort: 30090
+  service: # optional
+    type: LoadBalancer
+    servicePort: 80
+    targetPort: 9090 
+alertmanager:
+  persistence:
+    enabled: true # false if not required else configure EBS CSI driver
+    storageClass: gp2
+    size: 2Gi
