@@ -61,7 +61,8 @@ jobs:
       - name: Terraform Apply
         id: apply
         continue-on-error: true
-        run: terraform apply -auto-approve tfplan
+        environment: production
+        run: terraform apply tfplan
 
       - name: Destroy Resources if Apply Fails
         if: steps.apply.outcome == 'failure'
