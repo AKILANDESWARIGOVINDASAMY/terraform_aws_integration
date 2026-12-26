@@ -21,6 +21,8 @@ jobs:
   terraform:
     name: Provision AWS infra
     runs-on: ubuntu-latest
+    environment:
+      name: production
 
     defaults:
       run:
@@ -28,6 +30,7 @@ jobs:
 
     env:
       TF_TOKEN_app_terraform_io: ${{ secrets.TF_API_TOKEN }}
+
 
     steps:
       - name: Checkout repository
@@ -61,7 +64,6 @@ jobs:
       - name: Terraform Apply
         id: apply
         continue-on-error: true
-        environment: production
         run: terraform apply tfplan
 
       - name: Destroy Resources if Apply Fails
