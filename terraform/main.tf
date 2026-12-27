@@ -18,6 +18,7 @@ resource "aws_ecr_repository" "tasktracker" {
 }
 module "vpc" {
   source = "./modules/vpc"
+
 }
 
 module "eks" {
