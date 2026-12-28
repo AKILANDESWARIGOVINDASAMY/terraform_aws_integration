@@ -12,3 +12,13 @@ output "cluster_security_group_id" {
   description = "Security group ids attached to the cluster control plane."
   value       = module.eks.cluster_security_group_id
 }
+
+output "cluster_name" {
+  description = "clustername to show"
+  value       = module.eks.cluster_name
+}
+output "node_group_name" {
+  value = keys(module.eks.eks_managed_node_groups) # print map details as list
+}
+
+
